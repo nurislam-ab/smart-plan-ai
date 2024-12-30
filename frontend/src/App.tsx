@@ -26,6 +26,7 @@ const Main = styled.main`
     border-radius: 10px;
     width: 100%;
     box-sizing: border-box;  // Ensure padding doesn't shrink the element
+    overflow: hidden;
 `;
 
 const App: React.FC = () => {
