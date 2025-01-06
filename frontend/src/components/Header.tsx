@@ -1,4 +1,5 @@
 // 3. Header Component (src/components/Header.tsx)
+import { SignInButton, UserButton } from '@clerk/clerk-react';
 import React from 'react';
 import styled from 'styled-components';
 
@@ -24,6 +25,8 @@ const Header: React.FC = () => {
     return (
         <HeaderContainer>
             <Title>Dashboard</Title>
+            <UserButton afterSignOutUrl='/'/>
+            <SignInButton />
         </HeaderContainer>
     );
 };
