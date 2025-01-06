@@ -1,7 +1,7 @@
-// 3. Chat Input Component (src/components/ChatInput.tsx)
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { FaKeyboard, FaMicrophone, FaFileAlt, FaRegPaperPlane } from 'react-icons/fa';
+import MultiStepForm from './MultiStepForm';
 
 const InputContainer = styled.div`
     display: flex;
@@ -75,56 +75,44 @@ const SendButton = styled.button`
 `;
 
 const ChatInput: React.FC = () => {
-    const [message, setMessage] = useState('');
-    const inputRef = useRef<HTMLDivElement>(null);
+    const [showForm, setShowForm] = useState(false);
 
-    useEffect(() => {
-        if (inputRef.current) {
-            inputRef.current.innerHTML = message;
-        }
-    }, [message]);
-
-    const handleSend = () => {
-        if (message.trim()) {
-            console.log('Message sent:', message);
-            setMessage('');
-        }
+    const handleFileClick = () => {
+        setShowForm(true);  // Trigger the form when file icon is clicked
     };
 
-    const handleInput = (e: React.FormEvent<HTMLDivElement>) => {
-        setMessage(e.currentTarget.innerText);
+    const handleKeyboardClick = () => {
+        setShowForm(false);  // Return to chat input
     };
 
     return (
-      <div>
-        <h2>Are you planning new event?</h2>
-        <InputContainer>
-            <CustomInputWrapper>
-                <CustomInput
-                    ref={inputRef}
-                    contentEditable
-                    onInput={handleInput}
-                    placeholder="Type your message..."
-                />
-            </CustomInputWrapper>
-            <IconRow>
-                <LeftIcon active>
-                    <FaKeyboard size={20} />
-                </LeftIcon>
-                <RightIcons>
-                    <IconContainer>
-                        <FaFileAlt size={20} />
-                    </IconContainer>
-                    <IconContainer>
-                        <FaMicrophone size={20} />
-                    </IconContainer>
-                    <SendButton onClick={handleSend}>
-                        <FaRegPaperPlane size={16} />
-                    </SendButton>
-                </RightIcons>
-            </IconRow>
-        </InputContainer>
-      </div>
+        <div>
+            {showForm ? (
+                <MultiStepForm />
+            ) : (
+                <InputContainer>
+                    <CustomInputWrapper>
+                        <CustomInput contentEditable placeholder="Type your message..." />
+                    </CustomInputWrapper>
+                    <IconRow>
+                        <LeftIcon active onClick={handleKeyboardClick}>
+                            <FaKeyboard size={20} />
+                        </LeftIcon>
+                        <RightIcons>
+                            <IconContainer onClick={handleFileClick}>
+                                <FaFileAlt size={20} />
+                            </IconContainer>
+                            <IconContainer>
+                                <FaMicrophone size={20} />
+                            </IconContainer>
+                            <SendButton>
+                                <FaRegPaperPlane size={16} />
+                            </SendButton>
+                        </RightIcons>
+                    </IconRow>
+                </InputContainer>
+            )}
+        </div>
     );
 };
 
