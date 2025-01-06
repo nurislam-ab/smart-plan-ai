@@ -9,7 +9,7 @@ const Section = styled.section`
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  height: 100%;
+  height: calc(100% - 100px);
   overflow-y: scroll;
 `;
 
