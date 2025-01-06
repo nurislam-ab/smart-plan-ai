@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import styled from 'styled-components';
+import ClerkProviderWrapper from './components/ClerkProviderWrapper';
 
 const AppContainer = styled.div`
     display: flex;
@@ -37,15 +38,17 @@ const App: React.FC = () => {
     };
 
     return (
-        <AppContainer>
-            <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
-            <MainContent>
-                <Header />
-                <Main>
-                    <Dashboard />
-                </Main>
-            </MainContent>
-        </AppContainer>
+        <ClerkProviderWrapper>
+            <AppContainer>
+                <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+                <MainContent>
+                    <Header />
+                    <Main>
+                        <Dashboard />
+                    </Main>
+                </MainContent>
+            </AppContainer>
+        </ClerkProviderWrapper>
     );
 };
 
