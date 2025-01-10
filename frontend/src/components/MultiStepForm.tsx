@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { CustomSelect, CustomDatePicker } from './CustomFields';
+import venueFeaturesCategories from './venue_features.json';
+import { Country, State, City } from 'country-state-city';
 
 const FormContainer = styled.div`
     width: 600px;
@@ -23,90 +25,226 @@ const StepContainer = styled.div`
     gap: 16px;
 `;
 
-interface FieldProps {
-    label: string;
-    name: string;
-    type?: string;
-    component?: React.FC<any>;
-    options?: { value: string; label: string }[];
-}
-
-const formSteps: { step: number; fields: FieldProps[] }[] = [
-    {
-        step: 1,
-        fields: [
-            { label: 'Start date & time', name: 'startDate', component: CustomDatePicker },
-            { label: 'End date & time', name: 'endDate', component: CustomDatePicker },
-            { label: 'Guests', name: 'guests', type: 'integer'}
-
-        ],
-    },
-    {
-        step: 2,
-        fields: [
-            {
-                label: 'Role',
-                name: 'role',
-                component: CustomSelect,
-                options: [
-                    { value: 'admin', label: 'Admin' },
-                    { value: 'user', label: 'User' },
-                ],
-            },
-            {
-                label: 'Start Date',
-                name: 'startDate',
-                component: CustomDatePicker,
-            },
-        ],
-    },
-];
-
 const MultiStepForm: React.FC = () => {
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState<Record<string, string>>({});
+    const [formData, setFormData] = useState<Record<string, string | number | string[]>>({
+        startDatetime: '',
+        endDatetime: '',
+        numberOfGuests: 0,
+        defineDetails: 'no',
+        numberOfChildren: 0,
+        numberOfMen: 0,
+        numberOfWomen: 0,
+        country: '',
+        state: '',
+        city: '',
+        selectedFeatures: [],
+    });
+
+    const [countryList, setCountryList] = useState<Country[]>([]);
+    const [stateList, setStateList] = useState<State[]>([]);
+    const [cityList, setCityList] = useState<City[]>([]);
+
+    useEffect(() => {
+        // Fetch country list on mount
+        setCountryList(Country.getAllCountries());
+    }, []);
 
     const handleNext = () => setStep((prev) => prev + 1);
     const handlePrev = () => setStep((prev) => prev - 1);
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
+        setFormData({
+            ...formData,
+            [name]: name === 'numberOfGuests' || name === 'numberOfChildren' || name === 'numberOfMen' || name === 'numberOfWomen' ? parseInt(value) : value,
+        });
+
+        if (name === 'country') {
+            // Fetch states for selected country
+            const selectedCountry = Country.getCountryByCode(value);
+            if (selectedCountry) {
+                setStateList(State.getStatesOfCountry(selectedCountry.isoCode));
+                setCityList([]);
+            }
+            setFormData({ ...formData, state: '', city: '', country: value });
+        }
+
+        if (name === 'state') {
+            // Fetch cities for selected state
+            const selectedState = State.getStateByCodeAndCountry(value, formData.country as string);
+            if (selectedState) {
+                setCityList(City.getCitiesOfState(selectedState.countryCode, selectedState.isoCode));
+            }
+            setFormData({ ...formData, city: '', state: value });
+        }
     };
 
-    const handleSubmit = () => {
-        console.log('Form Submitted', formData);
+    const toggleFeature = (feature: string) => {
+        const currentFeatures = formData.selectedFeatures as string[];
+        if (currentFeatures.includes(feature)) {
+            setFormData({
+                ...formData,
+                selectedFeatures: currentFeatures.filter((f) => f !== feature),
+            });
+        } else {
+            setFormData({
+                ...formData,
+                selectedFeatures: [...currentFeatures, feature],
+            });
+        }
     };
 
     const renderStep = () => {
-        const currentStep = formSteps.find((s) => s.step === step);
-
-        if (!currentStep) return null;
-
-        return (
-            <StepContainer>
-                {currentStep.fields.map((field) => (
-                    <label key={field.name}>
-                        {field.label}:
-                        {field.component ? (
-                            <field.component
-                                name={field.name}
-                                value={formData[field.name] || ''}
-                                onChange={handleChange}
-                                {...(field.options && { options: field.options })}
-                            />
-                        ) : (
-                            <input
-                                type={field.type || 'text'}
-                                name={field.name}
-                                value={formData[field.name] || ''}
-                                onChange={handleChange}
-                            />
-                        )}
+        if (step === 1) {
+            return (
+                <StepContainer>
+                    <label>
+                        Start Datetime:
+                        <CustomDatePicker
+                            name="startDatetime"
+                            value={formData.startDatetime as string}
+                            onChange={handleChange}
+                        />
                     </label>
-                ))}
-            </StepContainer>
-        );
+                    <label>
+                        End Datetime:
+                        <CustomDatePicker
+                            name="endDatetime"
+                            value={formData.endDatetime as string}
+                            onChange={handleChange}
+                        />
+                    </label>
+                    <label>
+                        Number of Guests:
+                        <input
+                            type="number"
+                            name="numberOfGuests"
+                            value={formData.numberOfGuests as number}
+                            onChange={handleChange}
+                        />
+                    </label>
+                    <label>
+                        Would you like to define how many children, men, women?
+                        <select
+                            name="defineDetails"
+                            value={formData.defineDetails as string}
+                            onChange={handleChange}
+                        >
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </label>
+                    {formData.defineDetails === 'yes' && (
+                        <>
+                            <label>
+                                Number of Children:
+                                <input
+                                    type="number"
+                                    name="numberOfChildren"
+                                    value={formData.numberOfChildren as number}
+                                    onChange={handleChange}
+                                />
+                            </label>
+                            <label>
+                                Number of Men:
+                                <input
+                                    type="number"
+                                    name="numberOfMen"
+                                    value={formData.numberOfMen as number}
+                                    onChange={handleChange}
+                                />
+                            </label>
+                            <label>
+                                Number of Women:
+                                <input
+                                    type="number"
+                                    name="numberOfWomen"
+                                    value={formData.numberOfWomen as number}
+                                    onChange={handleChange}
+                                />
+                            </label>
+                        </>
+                    )}
+                </StepContainer>
+            );
+        }
+
+        if (step === 2) {
+            return (
+                <StepContainer>
+                    <label>
+                        Country:
+                        <select
+                            name="country"
+                            value={formData.country as string}
+                            onChange={handleChange}
+                        >
+                            <option value="">Select a country</option>
+                            {countryList.map((country) => (
+                                <option key={country.isoCode} value={country.isoCode}>
+                                    {country.name}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+                    {stateList.length > 0 && (
+                        <label>
+                            State/Province:
+                            <select
+                                name="state"
+                                value={formData.state as string}
+                                onChange={handleChange}
+                            >
+                                <option value="">Select a state</option>
+                                {stateList.map((state) => (
+                                    <option key={state.isoCode} value={state.isoCode}>
+                                        {state.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    )}
+                    {cityList.length > 0 && (
+                        <label>
+                            City:
+                            <select
+                                name="city"
+                                value={formData.city as string}
+                                onChange={handleChange}
+                            >
+                                <option value="">Select a city</option>
+                                {cityList.map((city) => (
+                                    <option key={city.name} value={city.name}>
+                                        {city.name}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                    )}
+                    <label>
+                        Venue Features:
+                    </label>
+                    {Object.entries(venueFeaturesCategories).map(([category, features]) => (
+                        <div key={category}>
+                            <h4>{category}</h4>
+                            {features.map((feature) => (
+                                <label key={feature}>
+                                    <input
+                                        type="checkbox"
+                                        checked={(formData.selectedFeatures as string[]).includes(feature)}
+                                        onChange={() => toggleFeature(feature)}
+                                    />
+                                    {feature}
+                                </label>
+                            ))}
+                        </div>
+                    ))}
+                </StepContainer>
+            );
+        }
+
+        return null;
     };
 
     return (
@@ -114,11 +252,7 @@ const MultiStepForm: React.FC = () => {
             {renderStep()}
             <ButtonContainer>
                 {step > 1 && <button onClick={handlePrev}>Back</button>}
-                {step < formSteps.length ? (
-                    <button onClick={handleNext}>Next</button>
-                ) : (
-                    <button onClick={handleSubmit}>Submit</button>
-                )}
+                <button onClick={handleNext}>Next</button>
             </ButtonContainer>
         </FormContainer>
     );

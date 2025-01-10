@@ -1,0 +1,52 @@
+{
+    "Basic Amenities": [
+        "Parking",
+        "Restrooms",
+        "Wheelchair Accessibility",
+        "Wi-Fi"
+    ],
+    "Audio-Visual": [
+        "Projector and Screen",
+        "Sound System",
+        "Microphones",
+        "Stage Lighting"
+    ],
+    "Seating Arrangements": [
+        "Theater Style",
+        "Banquet Style",
+        "Classroom Style",
+        "U-Shape"
+    ],
+    "Luxury Features": [
+        "VIP Lounge",
+        "Catering Service",
+        "Pool Access",
+        "Valet Parking"
+    ],
+    "Outdoor Features": [
+        "Gardens",
+        "Terraces",
+        "Beach Access",
+        "Outdoor Seating"
+    ],
+    "Security Features": [
+        "CCTV Surveillance",
+        "On-Site Guards",
+        "Emergency Exits"
+    ],
+    "Technology": [
+        "High-Speed Internet",
+        "Charging Stations",
+        "Virtual Meeting Setup"
+    ],
+    "Accessibility": [
+        "Wheelchair Ramps",
+        "Elevators",
+        "Accessible Restrooms"
+    ],
+    "Decor and Design": [
+        "Custom Lighting",
+        "Floral Arrangements",
+        "Themed Decorations"
+    ]
+}
