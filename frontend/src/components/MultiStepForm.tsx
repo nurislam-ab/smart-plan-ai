@@ -23,12 +23,22 @@ const StepContainer = styled.div`
     gap: 16px;
 `;
 
-const formSteps = [
+interface FieldProps {
+    label: string;
+    name: string;
+    type?: string;
+    component?: React.FC<any>;
+    options?: { value: string; label: string }[];
+}
+
+const formSteps: { step: number; fields: FieldProps[] }[] = [
     {
         step: 1,
         fields: [
-            { label: 'Name', type: 'text', name: 'name' },
-            { label: 'Email', type: 'email', name: 'email' },
+            { label: 'Start date & time', name: 'startDate', component: CustomDatePicker },
+            { label: 'End date & time', name: 'endDate', component: CustomDatePicker },
+            { label: 'Guests', name: 'guests', type: 'integer'}
+
         ],
     },
     {
@@ -54,12 +64,12 @@ const formSteps = [
 
 const MultiStepForm: React.FC = () => {
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({});
+    const [formData, setFormData] = useState<Record<string, string>>({});
 
     const handleNext = () => setStep((prev) => prev + 1);
     const handlePrev = () => setStep((prev) => prev - 1);
 
-    const handleChange = (e) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormData({ ...formData, [name]: value });
     };
@@ -83,7 +93,7 @@ const MultiStepForm: React.FC = () => {
                                 name={field.name}
                                 value={formData[field.name] || ''}
                                 onChange={handleChange}
-                                {...field.options && { options: field.options }}
+                                {...(field.options && { options: field.options })}
                             />
                         ) : (
                             <input
