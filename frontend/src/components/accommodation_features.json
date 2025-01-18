@@ -1,0 +1,82 @@
+{
+    "categories": {
+        "Basic Amenities": [
+            "Free Wi-Fi",
+            "Air Conditioning",
+            "Heating",
+            "Essentials (Towels, bed sheets, soap, and toilet paper)",
+            "Hot Water",
+            "TV",
+            "Shampoo",
+            "Bed Linens",
+            "Room-darkening Shades"
+        ],
+        "Safety and Security": [
+            "Smoke Alarm",
+            "Carbon Monoxide Alarm",
+            "First Aid Kit",
+            "Fire Extinguisher",
+            "Keypad for Self Check-in",
+            "Lockbox",
+            "24-hour Check-in"
+        ],
+        "Kitchen and Dining": [
+            "Coffee Maker",
+            "Cooking Basics (Pots and pans, oil, salt and pepper)",
+            "Dishes and Silverware",
+            "Dishwasher",
+            "Microwave",
+            "Refrigerator",
+            "Oven",
+            "Stove",
+            "BBQ Grill"
+        ],
+        "Bathroom and Laundry": [
+            "Washer/Dryer",
+            "Hair Dryer",
+            "Iron",
+            "Hangers",
+            "Drying Rack for Clothing",
+            "Cleaning Products"
+        ],
+        "Recreational Facilities": [
+            "Pool",
+            "Hot Tub",
+            "Sauna",
+            "Gym",
+            "Ping Pong Table",
+            "Pool Table",
+            "Game Console"
+        ],
+        "Outdoor Features": [
+            "Patio or Balcony",
+            "Garden or Backyard",
+            "Fire Pit",
+            "Outdoor Furniture",
+            "Outdoor Dining Area",
+            "Beach Essentials",
+            "Waterfront",
+            "Lake Access",
+            "Beachfront"
+        ],
+        "Parking and Accessibility": [
+            "Free Parking on Premises",
+            "Paid Parking on Premises",
+            "Disabled Parking Spot",
+            "EV Charger",
+            "Single Level Home",
+            "Elevator"
+        ],
+        "Extras": [
+            "Books and Reading Material",
+            "Board Games",
+            "Musical Instruments",
+            "Streaming Services (e.g., Netflix)",
+            "Luggage Dropoff Allowed",
+            "Host Greets You",
+            "Building Staff",
+            "Self Check-in",
+            "Smart Lock"
+        ]
+    }
+}

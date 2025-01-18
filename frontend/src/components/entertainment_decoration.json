@@ -1,0 +1,87 @@
+{
+    "entertainment": {
+        "Live Performances": [
+            "Live Band",
+            "Stand-up Comedy",
+            "Magician",
+            "Theater Play"
+        ],
+        "Interactive Activities": [
+            "Photo Booth",
+            "Karaoke",
+            "Trivia Quiz",
+            "Dance Workshop"
+        ],
+        "Games": [
+            "Arcade Games",
+            "Board Games",
+            "Casino Tables",
+            "Escape Room"
+        ],
+        "Outdoor Activities": [
+            "Fireworks",
+            "Horse Riding",
+            "Inflatable Rides",
+            "Treasure Hunt"
+        ],
+        "Digital Entertainment": [
+            "Virtual Reality Games",
+            "Gaming Stations",
+            "Projection Mapping"
+        ],
+        "Cultural Shows": [
+            "Folk Dance",
+            "Storytelling Session",
+            "Cultural Parade"
+        ],
+        "Sports Activities": [
+            "Mini Golf",
+            "Rock Climbing Wall",
+            "Sports Competitions"
+        ]
+    },
+    "decoration": {
+        "Lighting": [
+            "Fairy Lights",
+            "Chandeliers",
+            "Spotlights",
+            "Candles"
+        ],
+        "Floral Arrangements": [
+            "Centerpieces",
+            "Floral Arches",
+            "Hanging Flowers"
+        ],
+        "Themed Decor": [
+            "Vintage Theme",
+            "Rustic Theme",
+            "Beach Theme",
+            "Modern Minimalist"
+        ],
+        "Table Settings": [
+            "Custom Table Runners",
+            "Elegant Tableware",
+            "Themed Napkins"
+        ],
+        "Outdoor Decor": [
+            "Tents and Canopies",
+            "Garden Lanterns",
+            "Pathway Lights"
+        ],
+        "Signage": [
+            "Welcome Boards",
+            "Directional Signs",
+            "Table Numbers"
+        ],
+        "Wall Decor": [
+            "Backdrop Curtains",
+            "Balloon Arches",
+            "Hanging Installations"
+        ],
+        "Miscellaneous": [
+            "Photo Booth Props",
+            "Customized Banners",
+            "Sculptures"
+        ]
+    }
+}

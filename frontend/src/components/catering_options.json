@@ -1,0 +1,211 @@
+{
+    "cuisines": [
+        {
+            "name": "Italian",
+            "main_dishes": [
+                "Lasagna",
+                "Spaghetti Carbonara",
+                "Margherita Pizza",
+                "Risotto"
+            ],
+            "appetizers": [
+                "Bruschetta",
+                "Caprese Salad",
+                "Arancini"
+            ],
+            "drinks": [
+                "Chianti Wine",
+                "Espresso",
+                "Limoncello"
+            ],
+            "desserts": [
+                "Tiramisu",
+                "Gelato",
+                "Panna Cotta"
+            ]
+        },
+        {
+            "name": "Japanese",
+            "main_dishes": [
+                "Sushi",
+                "Ramen",
+                "Tempura",
+                "Udon"
+            ],
+            "appetizers": [
+                "Edamame",
+                "Gyoza",
+                "Yakitori"
+            ],
+            "drinks": [
+                "Sake",
+                "Green Tea",
+                "Plum Wine"
+            ],
+            "desserts": [
+                "Mochi",
+                "Dorayaki",
+                "Anmitsu"
+            ]
+        },
+        {
+            "name": "Mexican",
+            "main_dishes": [
+                "Tacos",
+                "Enchiladas",
+                "Burritos",
+                "Chiles Rellenos"
+            ],
+            "appetizers": [
+                "Guacamole",
+                "Nachos",
+                "Quesadillas"
+            ],
+            "drinks": [
+                "Margarita",
+                "Horchata",
+                "Tequila"
+            ],
+            "desserts": [
+                "Churros",
+                "Flan",
+                "Tres Leches Cake"
+            ]
+        },
+        {
+            "name": "Indian",
+            "main_dishes": [
+                "Butter Chicken",
+                "Biryani",
+                "Paneer Tikka",
+                "Rogan Josh"
+            ],
+            "appetizers": [
+                "Samosas",
+                "Pakoras",
+                "Aloo Tikki"
+            ],
+            "drinks": [
+                "Mango Lassi",
+                "Masala Chai",
+                "Thandai"
+            ],
+            "desserts": [
+                "Gulab Jamun",
+                "Rasgulla",
+                "Jalebi"
+            ]
+        },
+        {
+            "name": "French",
+            "main_dishes": [
+                "Coq au Vin",
+                "Bouillabaisse",
+                "Ratatouille",
+                "Duck \u00e0 l'Orange"
+            ],
+            "appetizers": [
+                "Escargot",
+                "French Onion Soup",
+                "Foie Gras"
+            ],
+            "drinks": [
+                "Champagne",
+                "Bordeaux Wine",
+                "Kir Royale"
+            ],
+            "desserts": [
+                "Cr\u00e8me Br\u00fbl\u00e9e",
+                "Macarons",
+                "\u00c9clairs"
+            ]
+        },
+        {
+            "name": "Chinese",
+            "main_dishes": [
+                "Sweet and Sour Pork",
+                "Kung Pao Chicken",
+                "Peking Duck"
+            ],
+            "appetizers": [
+                "Spring Rolls",
+                "Dumplings",
+                "Wontons"
+            ],
+            "drinks": [
+                "Jasmine Tea",
+                "Baijiu",
+                "Bubble Tea"
+            ],
+            "desserts": [
+                "Mooncakes",
+                "Egg Tarts",
+                "Almond Jelly"
+            ]
+        }
+    ],
+    "categories": {
+        "drinks": {
+            "Alcoholic": [
+                "Wine",
+                "Beer",
+                "Whiskey",
+                "Cocktails",
+                "Vodka"
+            ],
+            "Non-Alcoholic": [
+                "Juices",
+                "Soft Drinks",
+                "Tea",
+                "Coffee",
+                "Mocktails"
+            ]
+        },
+        "desserts": {
+            "Cakes": [
+                "Cheesecake",
+                "Chocolate Cake",
+                "Black Forest Cake"
+            ],
+            "Frozen": [
+                "Ice Cream",
+                "Gelato",
+                "Frozen Yogurt"
+            ],
+            "Pastries": [
+                "Croissants",
+                "Danish Pastries",
+                "Mille-Feuille"
+            ]
+        },
+        "appetizers": {
+            "Vegetarian": [
+                "Spring Rolls",
+                "Caprese Salad",
+                "Samosas"
+            ],
+            "Non-Vegetarian": [
+                "Chicken Wings",
+                "Shrimp Cocktail",
+                "Meatballs"
+            ]
+        },
+        "main_dishes": {
+            "Meat": [
+                "Steak",
+                "Roast Chicken",
+                "Beef Stroganoff"
+            ],
+            "Seafood": [
+                "Grilled Salmon",
+                "Lobster Thermidor",
+                "Fish Tacos"
+            ],
+            "Vegetarian": [
+                "Vegetable Stir Fry",
+                "Eggplant Parmesan",
+                "Stuffed Peppers"
+            ]
+        }
+    }
+}
