@@ -8,6 +8,11 @@ import entertainmentDecorationOptions from './entertainment_decoration.json';
 import accommodationFeatures from './accommodation_features.json';
 import { Country, State, City } from 'country-state-city';
 import DateTimePicker from './DateTimePicker';
+import TextField from './form/TextField';
+import NumberField from './form/NumberField';
+import Select from './form/Select';
+import ExpandableArea from './form/ExpandbleArea';
+import Checkbox from './form/Checkbox';
 
 const FormContainer = styled.div`
     width: 600px;
@@ -216,8 +221,8 @@ const MultiStepForm: React.FC = () => {
         if (step === 1) {
             return (
                 <StepContainer>
-                    <label>
-                        Event Date & Time:
+                    <label className="block">
+                        <div className="py-2 mb-1 text-md font-semibold">Event Date & Time:</div>
                         <DateTimePicker
                             name="dateTimeRange"
                             value={{
@@ -235,20 +240,18 @@ const MultiStepForm: React.FC = () => {
                         />
                     </label>
         
-                    <label>
-                        Number of Guests:
-                        <input
-                            type="number"
-                            name="numberOfGuests"
-                            value={formData.numberOfGuests as number}
-                            onChange={handleChange}
-                        />
-                    </label>
-                    <label>
-                        Would you like to define how many children, men, women?
+                    <NumberField
+                        name="numberOfGuests"
+                        label="Number of Guests:"
+                        value={formData.numberOfGuests as number}
+                        onChange={handleChange}
+                    />
+                    <label className="block">
+                        <div className="py-2 mb-1 text-md font-semibold">Would you like to define how many children, men, women?</div>
                         <select
                             name="defineDetails"
                             value={formData.defineDetails as string}
+                            className="border text-sm rounded-lg block w-full p-2.5"
                             onChange={handleChange}
                         >
                             <option value="no">No</option>
@@ -257,33 +260,24 @@ const MultiStepForm: React.FC = () => {
                     </label>
                     {formData.defineDetails === 'yes' && (
                         <>
-                            <label>
-                                Number of Children:
-                                <input
-                                    type="number"
-                                    name="numberOfChildren"
-                                    value={formData.numberOfChildren as number}
-                                    onChange={handleChange}
-                                />
-                            </label>
-                            <label>
-                                Number of Men:
-                                <input
-                                    type="number"
-                                    name="numberOfMen"
-                                    value={formData.numberOfMen as number}
-                                    onChange={handleChange}
-                                />
-                            </label>
-                            <label>
-                                Number of Women:
-                                <input
-                                    type="number"
-                                    name="numberOfWomen"
-                                    value={formData.numberOfWomen as number}
-                                    onChange={handleChange}
-                                />
-                            </label>
+                            <NumberField
+                                name="numberOfChildren"
+                                label="Number of Children:"
+                                value={formData.numberOfChildren as number}
+                                onChange={handleChange}
+                            />
+                            <NumberField
+                                name="numberOfMen"
+                                label="Number of Men:"
+                                value={formData.numberOfMen as number}
+                                onChange={handleChange}
+                            />
+                            <NumberField
+                                name="numberOfWomen"
+                                label="Number of Women:"
+                                value={formData.numberOfWomen as number}
+                                onChange={handleChange}
+                            />                            
                         </>
                     )}
                 </StepContainer>
@@ -294,102 +288,89 @@ const MultiStepForm: React.FC = () => {
         if (step === 2) {
             return (
                 <StepContainer>
-                    <label>
-                        Country:
-                        <select
-                            name="country"
-                            value={formData.country as string}
-                            onChange={(e) => {
-                                const selectedCountry = e.target.value;
-                                setFormData({
-                                    ...formData,
-                                    country: selectedCountry,
-                                    state: '',
-                                    city: ''
-                                });
-        
-                                // Fetch states for the selected country
-                                const countryObj = Country.getCountryByCode(selectedCountry);
-                                if (countryObj) {
-                                    setStateList(State.getStatesOfCountry(countryObj.isoCode));
-                                    setCityList([]); // Clear cities when a new country is selected
-                                }
-                            }}
-                        >
-                            <option value="">Select a country</option>
-                            {countryList.map((country) => (
-                                <option key={country.isoCode} value={country.isoCode}>
-                                    {country.name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
+                    <Select 
+                        name="country"
+                        value={formData.country as string}
+                        label="Country"
+                        options={countryList}
+                        optionLabelKey='name'
+                        optionValueKey='isoCode'
+                        onChange={(e) => {
+                            const selectedCountry = e.target.value;
+                            setFormData({
+                                ...formData,
+                                country: selectedCountry,
+                                state: '',
+                                city: ''
+                            });
+    
+                            // Fetch states for the selected country
+                            const countryObj = Country.getCountryByCode(selectedCountry);
+                            if (countryObj) {
+                                setStateList(State.getStatesOfCountry(countryObj.isoCode));
+                                setCityList([]); // Clear cities when a new country is selected
+                            }
+                        }}
+                    />
         
                     {stateList.length > 0 && (
-                        <label>
-                            State/Province:
-                            <select
-                                name="state"
-                                value={formData.state as string}
-                                onChange={(e) => {
-                                    const selectedState = e.target.value;
-                                    setFormData({
-                                        ...formData,
-                                        state: selectedState,
-                                        city: ''
-                                    });
-        
-                                    // Fetch cities for the selected state
-                                    const stateObj = State.getStateByCodeAndCountry(selectedState, formData.country as string);
-                                    if (stateObj) {
-                                        setCityList(City.getCitiesOfState(stateObj.countryCode, stateObj.isoCode));
-                                    }
-                                }}
-                            >
-                                <option value="">Select a state</option>
-                                {stateList.map((state) => (
-                                    <option key={state.isoCode} value={state.isoCode}>
-                                        {state.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+                        <Select 
+                            name="state"
+                            label="State/Province:"
+                            value={formData.state as string}
+                            defaultValue="State"
+                            optionLabelKey="name"
+                            optionValueKey="isoCode"
+                            options={stateList}
+                            onChange={(e) => {
+                                const selectedState = e.target.value;
+                                setFormData({
+                                    ...formData,
+                                    state: selectedState,
+                                    city: ''
+                                });
+    
+                                // Fetch cities for the selected state
+                                const stateObj = State.getStateByCodeAndCountry(selectedState, formData.country as string);
+                                if (stateObj) {
+                                    setCityList(City.getCitiesOfState(stateObj.countryCode, stateObj.isoCode));
+                                }
+                            }}
+                        />
                     )}
         
                     {cityList.length > 0 && (
-                        <label>
-                            City:
-                            <select
-                                name="city"
-                                value={formData.city as string}
-                                onChange={(e) =>
-                                    setFormData({
-                                        ...formData,
-                                        city: e.target.value
-                                    })
-                                }
-                            >
-                                <option value="">Select a city</option>
-                                {cityList.map((city) => (
-                                    <option key={city.name} value={city.name}>
-                                        {city.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+                        <Select
+                            name="city"
+                            value={formData.city as string}
+                            options={cityList}
+                            label="City"
+                            optionLabelKey="name"
+                            optionValueKey="name"
+                            onChange={(e) => {
+                                setFormData({
+                                    ...formData,
+                                    city: e.target.value
+                                })
+                            }}
+                        />
                     )}
-        
-                    <label>
-                        Venue Features:
-                    </label>
-                    {Object.entries(venueFeaturesCategories).map(([category, features]) => (
-                        <div key={category}>
-                            <h4>{category}</h4>
-                            {features.map((feature) => (
-                                <div key={feature}>
-                                    <input
-                                        type="checkbox"
+                    
+                    <div>
+                        <h3 className="block">
+                            Venue Features:
+                        </h3>
+                        {Object.entries(venueFeaturesCategories).map(([category, features]) => (
+                            <ExpandableArea 
+                                key={category}
+                                title={category}
+                            >
+                                {features.map((feature) => (
+                                    <Checkbox
+                                        key={feature}
+                                        name={feature}
                                         id={feature}
+                                        label={feature}
                                         checked={(formData.selectedFeatures as string[]).includes(feature)}
                                         onChange={() => {
                                             const updatedFeatures = formData.selectedFeatures.includes(feature)
@@ -398,11 +379,10 @@ const MultiStepForm: React.FC = () => {
                                             setFormData({ ...formData, selectedFeatures: updatedFeatures });
                                         }}
                                     />
-                                    <label htmlFor={feature}>{feature}</label>
-                                </div>
-                            ))}
-                        </div>
-                    ))}
+                                ))}
+                            </ExpandableArea>
+                        ))}
+                    </div>
                 </StepContainer>
             );
         }
@@ -410,83 +390,80 @@ const MultiStepForm: React.FC = () => {
         if (step === 3) {
             return (
                 <StepContainer>
-                    <label>
-                        Select Cuisine:
-                        <select
-                            name="selectedCuisine"
-                            value={formData.selectedCuisine as string}
-                            onChange={handleChange}
-                        >
-                            <option value="">--Choose a Cuisine--</option>
-                            {cateringOptions.cuisines.map((cuisine) => (
-                                <option key={cuisine.name} value={cuisine.name}>
-                                    {cuisine.name}
-                                </option>
-                            ))}
-                        </select>
-                    </label>
+                    <Select
+                        name="selectedCuisine"
+                        value={formData.selectedCuisine as string}
+                        options={cateringOptions.cuisines}
+                        label="Cuisine"
+                        optionLabelKey="name"
+                        optionValueKey="name"
+                        onChange={handleChange}
+                    />
         
                     {formData.selectedCuisine && (
                         <>
-                            <h4>Main Dishes:</h4>
+                            <ExpandableArea 
+                                key="mainDishes"
+                                title="Main Dishes"
+                            >
                             {cateringOptions.cuisines
                                 .find((c) => c.name === formData.selectedCuisine)
                                 ?.main_dishes.map((dish) => (
-                                    <div key={dish}>
-                                        <input
-                                            type="checkbox"
-                                            id={dish}
-                                            checked={formData.cateringSelections.main_dishes.includes(dish)}
-                                            onChange={() => toggleCateringSelection('main_dishes', dish)}
-                                        />
-                                        <label htmlFor={dish}>{dish}</label>
-                                    </div>
+                                    <Checkbox
+                                        key={dish}
+                                        name={dish}
+                                        id={dish}
+                                        checked={formData.cateringSelections.main_dishes.includes(dish)}
+                                        onChange={() => toggleCateringSelection('main_dishes', dish)}
+                                        label={dish}
+                                    />
                                 ))}
-        
-                            <h4>Appetizers:</h4>
-                            {cateringOptions.cuisines
-                                .find((c) => c.name === formData.selectedCuisine)
-                                ?.appetizers.map((appetizer) => (
-                                    <div key={appetizer}>
-                                        <input
-                                            type="checkbox"
+                            </ExpandableArea>
+                            <ExpandableArea key="appetizers" title="Appetizers">
+                                {cateringOptions.cuisines
+                                    .find((c) => c.name === formData.selectedCuisine)
+                                    ?.appetizers.map((appetizer) => (
+                                        <Checkbox
+                                            key={appetizer}
+                                            name={appetizer}
                                             id={appetizer}
                                             checked={formData.cateringSelections.appetizers.includes(appetizer)}
                                             onChange={() => toggleCateringSelection('appetizers', appetizer)}
+                                            label={appetizer}
                                         />
-                                        <label htmlFor={appetizer}>{appetizer}</label>
-                                    </div>
-                                ))}
+                                    ))}
+                               
+                            </ExpandableArea>
         
-                            <h4>Drinks:</h4>
-                            {cateringOptions.cuisines
-                                .find((c) => c.name === formData.selectedCuisine)
-                                ?.drinks.map((drink) => (
-                                    <div key={drink}>
-                                        <input
-                                            type="checkbox"
+                            <ExpandableArea key="drinks" title="Drinks">
+                                {cateringOptions.cuisines
+                                    .find((c) => c.name === formData.selectedCuisine)
+                                    ?.drinks.map((drink) => (
+                                        <Checkbox 
+                                            key={drink}
+                                            name={drink}
                                             id={drink}
                                             checked={formData.cateringSelections.drinks.includes(drink)}
                                             onChange={() => toggleCateringSelection('drinks', drink)}
+                                            label={drink}
                                         />
-                                        <label htmlFor={drink}>{drink}</label>
-                                    </div>
-                                ))}
-        
-                            <h4>Desserts:</h4>
-                            {cateringOptions.cuisines
-                                .find((c) => c.name === formData.selectedCuisine)
-                                ?.desserts.map((dessert) => (
-                                    <div key={dessert}>
-                                        <input
-                                            type="checkbox"
+                                    ))}
+                            </ExpandableArea>
+
+                            <ExpandableArea key="deserts" title="Deserts">
+                                {cateringOptions.cuisines
+                                    .find((c) => c.name === formData.selectedCuisine)
+                                    ?.desserts.map((dessert) => (
+                                        <Checkbox 
+                                            key={dessert}
+                                            name={dessert}
                                             id={dessert}
                                             checked={formData.cateringSelections.desserts.includes(dessert)}
                                             onChange={() => toggleCateringSelection('desserts', dessert)}
+                                            label={dessert}
                                         />
-                                        <label htmlFor={dessert}>{dessert}</label>
-                                    </div>
-                                ))}
+                                    ))}
+                            </ExpandableArea>
                         </>
                     )}
                 </StepContainer>
@@ -495,33 +472,39 @@ const MultiStepForm: React.FC = () => {
         
 
         if (step === 4) {
+            const musicTypes = [
+                { name: "By Genre", value: "genre" },
+                { name: "By Mood", value: "mood" },
+                { name: "By Event Theme", value: "theme" }
+            ];
             return (
                 <StepContainer>
-                    <label>
-                        How would you like to choose the music?
-                        <select
-                            name="musicSelectionMethod"
-                            value={formData.musicSelectionMethod}
-                            onChange={handleChange}
-                        >
-                            <option value="">--Choose an Option--</option>
-                            <option value="genre">By Genre</option>
-                            <option value="mood">By Mood</option>
-                            <option value="theme">By Event Theme</option>
-                        </select>
-                    </label>
-        
-                    {formData.musicOptions.length > 0 && (
-                        <div>
-                            <h4>Available Options:</h4>
-                            {formData.musicOptions.map((option) => (
-                                <div key={option}>
-                                    <input type="checkbox" id={option} />
-                                    <label htmlFor={option}>{option}</label>
-                                </div>
-                            ))}
-                        </div>
-                    )}
+                    <Select
+                        name="musicSelectionMethod"
+                        value={formData.musicSelectionMethod as string}
+                        options={musicTypes}
+                        optionLabelKey="name"
+                        optionValueKey="value"
+                        label="How would you like to choose the music?"
+                        defaultValue="Choose an option"
+                        onChange={handleChange}
+                    />
+
+                    <ExpandableArea key="availableMusicType" title="Available Options">
+                        {formData.musicOptions.length > 0 && 
+                            formData.musicOptions.map((option) => (
+                                <Checkbox
+                                    key={option}
+                                    name={option}
+                                    id={option}
+                                    // checked={formData.cateringSelections.availableMusicType.includes(option)}
+                                    // TODO: FIX STATE
+                                    onChange={() => toggleCateringSelection('availableMusicType', option)}
+                                    label={option}
+                                />
+                            ))
+                        }
+                    </ExpandableArea>
                 </StepContainer>
             );
         }
@@ -531,38 +514,34 @@ const MultiStepForm: React.FC = () => {
                 <StepContainer>
                     <h3>Entertainment Options</h3>
                     {Object.entries(entertainmentDecorationOptions.entertainment).map(([category, activities]) => (
-                        <div key={category}>
-                            <h4>{category}</h4>
+                        <ExpandableArea key={category} title={category}>
                             {activities.map((activity: string) => (
-                                <div key={activity}>
-                                    <input
-                                        type="checkbox"
-                                        id={activity}
-                                        checked={(formData.selectedEntertainment as string[]).includes(activity)}
-                                        onChange={() => toggleSelection('selectedEntertainment', activity)}
-                                    />
-                                    <label htmlFor={activity}>{activity}</label>
-                                </div>
-                            ))}
-                        </div>
+                                <Checkbox
+                                    key={activity}
+                                    name={activity}
+                                    id={activity}
+                                    checked={(formData.selectedEntertainment as string[]).includes(activity)}
+                                    onChange={() => toggleCateringSelection('selectedEntertainment', activity)}
+                                    label={activity}
+                                />
+                            ))}                        
+                        </ExpandableArea>
                     ))}
 
                     <h3>Decoration Options</h3>
                     {Object.entries(entertainmentDecorationOptions.decoration).map(([category, items]) => (
-                        <div key={category}>
-                            <h4>{category}</h4>
+                        <ExpandableArea key={category} title={category}>
                             {items.map((item: string) => (
-                                <div key={item}>
-                                    <input
-                                        type="checkbox"
-                                        id={item}
-                                        checked={(formData.selectedDecoration as string[]).includes(item)}
-                                        onChange={() => toggleSelection('selectedDecoration', item)}
-                                    />
-                                    <label htmlFor={item}>{item}</label>
-                                </div>
+                                <Checkbox
+                                    key={item}
+                                    name={item}
+                                    id={item}
+                                    checked={(formData.selectedDecoration as string[]).includes(item)}
+                                    onChange={() => toggleCateringSelection('selectedDecoration', item)}
+                                    label={item}
+                                />
                             ))}
-                        </div>
+                        </ExpandableArea>
                     ))}
                 </StepContainer>
             );
@@ -571,18 +550,16 @@ const MultiStepForm: React.FC = () => {
         if (step === 6) {
             return (
                 <StepContainer>
-                    <label>
-                        Are there any guests requiring transportation?
-                        <select
-                            name="transportationRequired"
-                            value={formData.transportationRequired}
-                            onChange={handleChange}
-                        >
-                            <option value="">--Choose an Option--</option>
-                            <option value="yes">Yes</option>
-                            <option value="no">No</option>
-                        </select>
-                    </label>
+                    <Select
+                        name="transportationRequired"
+                        value={formData.transportationRequired as string}
+                        options={[{name: "Yes", value: 'yes'}, { name: "No", value: "no" }]}
+                        label="Are there any guests requiring transportation?"
+                        defaultValue="Choose an option"
+                        optionLabelKey="name"
+                        optionValueKey="name"
+                        onChange={handleChange}
+                    />
                 </StepContainer>
             );
         }
@@ -591,19 +568,16 @@ const MultiStepForm: React.FC = () => {
             return (
                 <StepContainer>
                     <h3>Transportation Details</h3>
-                    {transportationTypes.map((type) => (
-                        <div key={type}>
-                            <label>{type}:</label>
-                            <input
-                                type="number"
-                                min="0"
-                                name={type}
-                                value={(formData.transportationDetails as Record<string, number>)[type] || 0}
-                                onChange={(e) =>
-                                    updateTransportationDetails(type, parseInt(e.target.value) || 0)
-                                }
-                            />
-                        </div>
+                    {transportationTypes.map((type) => ( 
+                        <NumberField
+                            key={type}
+                            name={type}
+                            label={type}
+                            value={(formData.transportationDetails as Record<string, number>)[type] || undefined}
+                            onChange={(e) =>
+                                updateTransportationDetails(type, parseInt(e.target.value) || 0)
+                            }
+                        />
                     ))}
                 </StepContainer>
             );
@@ -612,23 +586,21 @@ const MultiStepForm: React.FC = () => {
         if (step === 8) {
             return (
                 <StepContainer>
-                    <label>
-                        Are there any guests requiring accommodation?
-                        <select
-                            name="accommodationRequired"
-                            value={formData.accommodationRequired}
-                            onChange={(e) =>
-                                setFormData({
-                                    ...formData,
-                                    accommodationRequired: e.target.value
-                                })
-                            }
-                        >
-                            <option value="">--Choose an Option--</option>
-                            <option value="yes">Yes</option>
-                            <option value="no">No</option>
-                        </select>
-                    </label>
+                    <Select
+                        name="accommodationRequired"
+                        value={formData.accommodationRequired as string}
+                        options={[{name: "Yes", value: 'yes'}, { name: "No", value: "no" }]}
+                        label="Are there any guests requiring accommodation?"
+                        defaultValue="Choose an option"
+                        optionLabelKey="name"
+                        optionValueKey="name"
+                        onChange={(e) =>
+                            setFormData({
+                                ...formData,
+                                accommodationRequired: e.target.value
+                            })
+                        }
+                    />
                 </StepContainer>
             );
         }
@@ -636,33 +608,30 @@ const MultiStepForm: React.FC = () => {
         if (step === 9) {
             return (
                 <StepContainer>
-                    <label>
-                        Number of Attendees Requiring Accommodation:
-                        <input
-                            type="number"
-                            min="0"
-                            name="accommodationAttendees"
-                            value={formData.accommodationAttendees || 0}
-                            onChange={handleChange}
-                        />
-                    </label>
+                    <NumberField 
+                        name="accommodationAttendees"
+                        label="Number of Attendees Requiring Accommodation"
+                        value={formData.accommodationAttendees as number || undefined}
+                        onChange={handleChange}
+                    />
 
                     <h3>Accommodation Features</h3>
                     {Object.entries(accommodationFeatures.categories).map(([category, features]) => (
-                        <div key={category}>
-                            <h4>{category}</h4>
-                            {features.map((feature: string) => (
-                                <div key={feature}>
-                                    <input
-                                        type="checkbox"
+                        <ExpandableArea 
+                            title={category}
+                            children={
+                                features.map((feature: string) => (
+                                     <Checkbox
+                                        key={feature}
+                                        name={feature}
                                         id={feature}
                                         checked={formData.selectedAccommodationFeatures.includes(feature)}
                                         onChange={() => toggleAccommodationFeature(feature)}
+                                        label={feature}
                                     />
-                                    <label htmlFor={feature}>{feature}</label>
-                                </div>
-                            ))}
-                        </div>
+                                ))
+                            }
+                        />
                     ))}
                 </StepContainer>
             );

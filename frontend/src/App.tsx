@@ -1,10 +1,16 @@
 // 2. App Structure (src/App.tsx)
 import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
-import Dashboard from './pages/Dashboard';
 import styled from 'styled-components';
 import ClerkProviderWrapper from './components/ClerkProviderWrapper';
+import Dashboard from './pages/Dashboard';
+import Calendar  from './pages/Calendar';
+import Settings from './pages/Settings';
+import History from './pages/History';
+import Favourites from './pages/Favourites';
+import Help from './pages/Help';
 
 const AppContainer = styled.div`
     display: flex;
@@ -40,13 +46,22 @@ const App: React.FC = () => {
     return (
         <ClerkProviderWrapper>
             <AppContainer>
-                <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
-                <MainContent>
-                    <Header />
-                    <Main>
-                        <Dashboard />
-                    </Main>
-                </MainContent>
+                <Router>
+                    <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+                    <MainContent>
+                        <Header />
+                        <Main>
+                            <Routes>
+                                <Route path="/" element={<Dashboard />} />
+                                <Route path="/calendar" element={<Calendar />} />
+                                <Route path="/history" element={<History/>} />
+                                <Route path="/favourites" element={<Favourites/>} />
+                                <Route path="/settings" element={<Settings />} />
+                                <Route path="/help" element={<Help />} />
+                            </Routes>
+                        </Main>
+                    </MainContent>
+                </Router>
             </AppContainer>
         </ClerkProviderWrapper>
     );

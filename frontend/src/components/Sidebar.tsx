@@ -1,5 +1,6 @@
 // 3. Sidebar Component (src/components/Sidebar.tsx)
 import React from 'react';
+import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
 import { BsHeart, BsClockHistory, BsCalendarDate, BsChevronRight, BsChevronLeft, BsInfoCircle, BsHouseDoor, BsWrenchAdjustableCircle } from "react-icons/bs";
@@ -127,32 +128,32 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
                 }
             </ToggleButton>
             <NavMenu>
-                <NavItem $isOpen={isOpen} href="#">
+                <NavItem $isOpen={isOpen} >
                     <IconWrapper>
                         <BsHouseDoor size={24} />
                     </IconWrapper>
-                    <span>Home</span>
+                    <Link to="/" style={{ color: 'white', textDecoration: 'none' }}>Home</Link>
                 </NavItem>
 
                 <NavItem $isOpen={isOpen} href="#">
                     <IconWrapper>
                         <BsCalendarDate size={24} />
                     </IconWrapper>
-                    <span>Calendar</span>
+                    <Link to="/calendar" style={{ color: 'white', textDecoration: 'none' }}>Calendar</Link>
                 </NavItem>
                 
                 <NavItem $isOpen={isOpen} href="#">
                     <IconWrapper>
                         <BsClockHistory size={24} />
                     </IconWrapper>
-                    <span>History</span>
+                    <Link to="/history" style={{ color: 'white', textDecoration: 'none' }}>History</Link>
                 </NavItem>
 
                 <NavItem $isOpen={isOpen} href="#">
                     <IconWrapper>
                         <BsHeart size={24} />
                     </IconWrapper>
-                    <span>Favourites</span>
+                    <Link to="/favourites" style={{ color: 'white', textDecoration: 'none' }}>Favourites</Link>
                 </NavItem>
 
                 <Divider />
@@ -161,14 +162,14 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
                     <IconWrapper>
                         <BsWrenchAdjustableCircle size={24} />
                     </IconWrapper>
-                    <span>Settings</span>
+                    <Link to="/settings" style={{ color: 'white', textDecoration: 'none' }}>Settings</Link>
                 </NavItem>
 
                 <NavItem $isOpen={isOpen} href="#">
                     <IconWrapper>
                         <BsInfoCircle size={24} />
                     </IconWrapper>
-                    <span>Help</span>
+                    <Link to="/help" style={{ color: 'white', textDecoration: 'none' }}>Help</Link>
                 </NavItem>
             </NavMenu>
         </SidebarContainer>
