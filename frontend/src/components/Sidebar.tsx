@@ -34,9 +34,16 @@ const SidebarContainer = styled.aside<{ $isOpen: boolean }>`
     display: flex;
     flex-direction: column;
     padding: 16px;
-    // overflow: hidden;
     transition: width 0.3s ease;
     border-radius: 0 30px 30px 0;
+    height: 100vh;
+    z-index:1000;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    // position:fixed;
+    // overflow: hidden;
 `;
 
 const SidebarTitle = styled.h2<{ $isOpen: boolean }>`
@@ -54,6 +61,7 @@ const NavMenu = styled.nav`
   justify-content: center;
   height: 100%;
 `
+
 const Divider = styled.div`
   background-color: #C77DFF;
   padding: 1.5px;
@@ -62,23 +70,29 @@ const Divider = styled.div`
   border-radius: 15px;
 `
 
-const NavItem = styled.a<{ $isOpen: boolean }>`
-    display: flex;
-    align-items: center;
+const NavItem = styled.div<{ $isOpen: boolean }>`
     margin-bottom: 10px;
     padding: 15px 0;
     color: white;
     text-decoration: none;
     font-size: 16px;
     // border: 1px solid;
-    padding-left: ${({ $isOpen }) => ($isOpen ? '0' : '15px')};
-    span {
-        margin-left: 12px;
-        display: ${({ $isOpen }) => ($isOpen ? 'inline' : 'none')};
-    }
+    
 
     &:hover {
         color: #9ca3af;
+    }
+    
+    a {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        // padding-left: ${({ $isOpen }) => ($isOpen ? '0' : '15px')};
+
+        span {
+            // margin-left: 12px;
+            display: ${({ $isOpen }) => ($isOpen ? 'inline' : 'none')};
+        }
     }
 `;
 
@@ -129,47 +143,59 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, toggleSidebar }) => {
             </ToggleButton>
             <NavMenu>
                 <NavItem $isOpen={isOpen} >
-                    <IconWrapper>
-                        <BsHouseDoor size={24} />
-                    </IconWrapper>
-                    <Link to="/" style={{ color: 'white', textDecoration: 'none' }}>Home</Link>
+                    <Link to="/" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsHouseDoor size={24} />
+                        </IconWrapper>
+                       <span>Home</span>
+                    </Link>
                 </NavItem>
 
-                <NavItem $isOpen={isOpen} href="#">
-                    <IconWrapper>
-                        <BsCalendarDate size={24} />
-                    </IconWrapper>
-                    <Link to="/calendar" style={{ color: 'white', textDecoration: 'none' }}>Calendar</Link>
+                <NavItem $isOpen={isOpen}>
+                    <Link to="/calendar" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsCalendarDate size={24} />
+                        </IconWrapper>
+                        <span>Calendar</span>
+                    </Link>
                 </NavItem>
                 
-                <NavItem $isOpen={isOpen} href="#">
-                    <IconWrapper>
-                        <BsClockHistory size={24} />
-                    </IconWrapper>
-                    <Link to="/history" style={{ color: 'white', textDecoration: 'none' }}>History</Link>
+                <NavItem $isOpen={isOpen}>
+                    <Link to="/history" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsClockHistory size={24} />
+                        </IconWrapper>
+                        <span>History</span>
+                    </Link>
                 </NavItem>
 
-                <NavItem $isOpen={isOpen} href="#">
-                    <IconWrapper>
-                        <BsHeart size={24} />
-                    </IconWrapper>
-                    <Link to="/favourites" style={{ color: 'white', textDecoration: 'none' }}>Favourites</Link>
+                <NavItem $isOpen={isOpen}>
+                    <Link to="/favourites" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsHeart size={24} />
+                        </IconWrapper>
+                        <span>Favourites</span>
+                    </Link>
                 </NavItem>
 
                 <Divider />
 
-                <NavItem $isOpen={isOpen} href="#">
-                    <IconWrapper>
-                        <BsWrenchAdjustableCircle size={24} />
-                    </IconWrapper>
-                    <Link to="/settings" style={{ color: 'white', textDecoration: 'none' }}>Settings</Link>
+                <NavItem $isOpen={isOpen}>
+                    <Link to="/settings" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsWrenchAdjustableCircle size={24} />
+                        </IconWrapper>
+                        <span>Settings</span>
+                    </Link>
                 </NavItem>
 
-                <NavItem $isOpen={isOpen} href="#">
-                    <IconWrapper>
-                        <BsInfoCircle size={24} />
-                    </IconWrapper>
-                    <Link to="/help" style={{ color: 'white', textDecoration: 'none' }}>Help</Link>
+                <NavItem $isOpen={isOpen}>
+                    <Link to="/help" style={{ color: 'white', textDecoration: 'none' }}>
+                        <IconWrapper>
+                            <BsInfoCircle size={24} />
+                        </IconWrapper>
+                        <span>Help</span>
+                    </Link>
                 </NavItem>
             </NavMenu>
         </SidebarContainer>

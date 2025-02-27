@@ -13,12 +13,24 @@ import NumberField from './form/NumberField';
 import Select from './form/Select';
 import ExpandableArea from './form/ExpandbleArea';
 import Checkbox from './form/Checkbox';
+import { DateRangePicker, Radio, RadioGroup, Button, ButtonGroup, cn, NumberInput } from "@heroui/react";
+
+import {
+    today,
+    startOfWeek,
+    startOfMonth,
+    endOfWeek,
+    endOfMonth,
+    getLocalTimeZone,
+} from "@internationalized/date";
+
+import { useLocale, useDateFormatter } from "@react-aria/i18n";
 
 const FormContainer = styled.div`
-    width: 600px;
+    // width: 100%;
     margin: 0 auto;
     padding: 24px;
-    background-color: white;
+    // background-color: white;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 `;
@@ -34,6 +46,39 @@ const StepContainer = styled.div`
     flex-direction: column;
     gap: 16px;
 `;
+
+const StepIndicator = styled.div`
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+`;
+
+const StepItem = styled.div`
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    border-bottom: 3px solid;
+    ${({ status }) =>
+        status === 'current' ? 'color: blue; border-color: blue;' :
+            status === 'completed' ? 'color: green; border-color: green;' :
+                status === 'error' ? 'color: red; border-color: red;' :
+                    'color: gray; border-color: gray;'}
+`;
+
+const steps = [
+    { title: 'Event Details' },
+    { title: 'Location' },
+    { title: 'Catering' },
+    { title: 'Music' },
+    { title: 'Entertainment & Decor' },
+    { title: 'Transportation' },
+    { title: 'Transportation Details' },
+    { title: 'Accommodation' },
+    { title: 'Accommodation Details' },
+    { title: 'Summary' }
+];
 
 const StyledInput = styled.input`
     width: 100%;
@@ -98,13 +143,71 @@ const MultiStepForm: React.FC = () => {
     const [countryList, setCountryList] = useState<Country[]>([]);
     const [stateList, setStateList] = useState<State[]>([]);
     const [cityList, setCityList] = useState<City[]>([]);
+    const [validationErrors, setValidationErrors] = useState<number[]>([]);
 
     const transportationTypes = ["Bus", "Van", "Car", "Shuttle", "Train", "Airplane"];
 
-    useEffect(() => {
-        setCountryList(Country.getAllCountries());
-        console.log('FormData Updated:', formData);
-    }, [formData]);
+    let defaultDate = {
+        start: today(getLocalTimeZone()),
+        end: today(getLocalTimeZone()).add({ days: 7 }),
+    };
+
+    let [value, setValue] = React.useState(defaultDate);
+
+    let { locale } = useLocale();
+    let formatter = useDateFormatter({ dateStyle: "full" });
+    let now = today(getLocalTimeZone());
+    let nextWeek = {
+        start: startOfWeek(now.add({ weeks: 1 }), locale),
+        end: endOfWeek(now.add({ weeks: 1 }), locale),
+    };
+
+    let nextMonth = {
+        start: startOfMonth(now.add({ months: 1 })),
+        end: endOfMonth(now.add({ months: 1 })),
+    };
+
+    const CustomRadio = (props) => {
+        const { children, ...otherProps } = props;
+
+        return (
+            <Radio
+                {...otherProps}
+                classNames={{
+                    base: cn(
+                        "flex-none m-0 h-8 bg-content1 hover:bg-content2 items-center justify-between",
+                        "cursor-pointer rounded-full border-2 border-default-200/60",
+                        "data-[selected=true]:border-primary",
+                    ),
+                    label: "text-tiny text-default-500",
+                    labelWrapper: "px-1 m-0",
+                    wrapper: "hidden",
+                }}
+            >
+                {children}
+            </Radio>
+        );
+    };
+
+    const validateStep = (currentStep: number) => {
+        const errors = [...validationErrors];
+        const requiredFields = {
+            1: ['startDatetime', 'endDatetime', 'numberOfGuests'],
+            2: ['country', 'state', 'city'],
+            3: ['selectedCuisine']
+        };
+
+        const stepFields = requiredFields[currentStep] || [];
+        const hasErrors = stepFields.some(field => !formData[field]);
+
+        if (hasErrors && !errors.includes(currentStep)) {
+            errors.push(currentStep);
+        } else if (!hasErrors) {
+            const index = errors.indexOf(currentStep);
+            if (index !== -1) errors.splice(index, 1);
+        }
+        setValidationErrors(errors);
+    };
 
     const handleNext = () => {
         if (step === 6 && formData.transportationRequired === 'no') {
@@ -221,31 +324,86 @@ const MultiStepForm: React.FC = () => {
         if (step === 1) {
             return (
                 <StepContainer>
-                    <label className="block">
-                        <div className="py-2 mb-1 text-md font-semibold">Event Date & Time:</div>
-                        <DateTimePicker
-                            name="dateTimeRange"
-                            value={{
-                                startDate: formData.startDatetime as string,
-                                endDate: formData.endDatetime as string,
-                            }}
-                            onChange={(selection) => {
-                                console.log('Selected Dates:', selection);
-                                setFormData({
-                                    ...formData,
-                                    startDatetime: selection.startDate,
-                                    endDatetime: selection.endDate,
-                                });
-                            }}
-                        />
-                    </label>
-        
-                    <NumberField
+                        {/* <div className="py-2 mb-1 text-md font-semibold">Event Date & Time:</div> */}
+                        <div className="flex flex-col gap-4 w-full max-w-sm">
+                            <DateRangePicker
+                                CalendarBottomContent={
+                                    <RadioGroup
+                                        aria-label="Date precision"
+                                        classNames={{
+                                            base: "w-full pb-2",
+                                            wrapper:
+                                                "-my-2.5 py-2.5 px-3 gap-1 flex-nowrap max-w-[w-[calc(var(--visible-months)_*_var(--calendar-width))]] overflow-scroll",
+                                        }}
+                                        defaultValue="exact_dates"
+                                        orientation="horizontal"
+                                    >
+                                        <CustomRadio value="exact_dates">Exact dates</CustomRadio>
+                                        <CustomRadio value="1_day">1 day</CustomRadio>
+                                        <CustomRadio value="2_days">2 days</CustomRadio>
+                                        <CustomRadio value="3_days">3 days</CustomRadio>
+                                        <CustomRadio value="7_days">7 days</CustomRadio>
+                                        <CustomRadio value="14_days">14 days</CustomRadio>
+                                    </RadioGroup>
+                                }
+                                CalendarTopContent={
+                                    <ButtonGroup
+                                        fullWidth
+                                        className="px-3 pb-2 pt-3 bg-content1 [&>button]:text-default-500 [&>button]:border-default-200/60"
+                                        radius="full"
+                                        size="sm"
+                                        variant="bordered"
+                                    >
+                                        <Button
+                                            onPress={() =>
+                                                setValue({
+                                                    start: now,
+                                                    end: now.add({ days: 7 }),
+                                                })
+                                            }
+                                        >
+                                            This week
+                                        </Button>
+                                        <Button onPress={() => setValue(nextWeek)}>Next week</Button>
+                                        <Button onPress={() => setValue(nextMonth)}>Next month</Button>
+                                    </ButtonGroup>
+                                }
+                                calendarProps={{
+                                    focusedValue: value.start,
+                                    onFocusChange: (val) => setValue({ ...value, start: val }),
+                                    nextButtonProps: {
+                                        variant: "bordered",
+                                    },
+                                    prevButtonProps: {
+                                        variant: "bordered",
+                                    },
+                                }}
+                                label="Event date"
+                                value={value}
+                                onChange={setValue}
+                            />
+                            <p className="text-default-500 text-sm">
+                                Selected date:{" "}
+                                {value
+                                    ? formatter.formatRange(
+                                        value.start.toDate(getLocalTimeZone()),
+                                        value.end.toDate(getLocalTimeZone()),
+                                    )
+                                    : "--"}
+                            </p>
+                        </div>
+                    
+                    <NumberInput
+                        aria-label="Guests"
+                        className="max-w-xs"
+                        defaultValue={0}
+                        placeholder="Enter the amount"
+                        variant="bordered"
                         name="numberOfGuests"
-                        label="Number of Guests:"
-                        value={formData.numberOfGuests as number}
                         onChange={handleChange}
+                        value={formData.numberOfGuests as number}
                     />
+
                     <label className="block">
                         <div className="py-2 mb-1 text-md font-semibold">Would you like to define how many children, men, women?</div>
                         <select
@@ -258,6 +416,7 @@ const MultiStepForm: React.FC = () => {
                             <option value="yes">Yes</option>
                         </select>
                     </label>
+
                     {formData.defineDetails === 'yes' && (
                         <>
                             <NumberField
@@ -277,18 +436,17 @@ const MultiStepForm: React.FC = () => {
                                 label="Number of Women:"
                                 value={formData.numberOfWomen as number}
                                 onChange={handleChange}
-                            />                            
+                            />
                         </>
                     )}
                 </StepContainer>
             );
         }
-        
 
         if (step === 2) {
             return (
                 <StepContainer>
-                    <Select 
+                    <Select
                         name="country"
                         value={formData.country as string}
                         label="Country"
@@ -303,7 +461,7 @@ const MultiStepForm: React.FC = () => {
                                 state: '',
                                 city: ''
                             });
-    
+
                             // Fetch states for the selected country
                             const countryObj = Country.getCountryByCode(selectedCountry);
                             if (countryObj) {
@@ -312,9 +470,9 @@ const MultiStepForm: React.FC = () => {
                             }
                         }}
                     />
-        
+
                     {stateList.length > 0 && (
-                        <Select 
+                        <Select
                             name="state"
                             label="State/Province:"
                             value={formData.state as string}
@@ -329,7 +487,7 @@ const MultiStepForm: React.FC = () => {
                                     state: selectedState,
                                     city: ''
                                 });
-    
+
                                 // Fetch cities for the selected state
                                 const stateObj = State.getStateByCodeAndCountry(selectedState, formData.country as string);
                                 if (stateObj) {
@@ -338,7 +496,7 @@ const MultiStepForm: React.FC = () => {
                             }}
                         />
                     )}
-        
+
                     {cityList.length > 0 && (
                         <Select
                             name="city"
@@ -355,13 +513,13 @@ const MultiStepForm: React.FC = () => {
                             }}
                         />
                     )}
-                    
+
                     <div>
                         <h3 className="block">
                             Venue Features:
                         </h3>
                         {Object.entries(venueFeaturesCategories).map(([category, features]) => (
-                            <ExpandableArea 
+                            <ExpandableArea
                                 key={category}
                                 title={category}
                             >
@@ -386,7 +544,7 @@ const MultiStepForm: React.FC = () => {
                 </StepContainer>
             );
         }
-        
+
         if (step === 3) {
             return (
                 <StepContainer>
@@ -399,25 +557,25 @@ const MultiStepForm: React.FC = () => {
                         optionValueKey="name"
                         onChange={handleChange}
                     />
-        
+
                     {formData.selectedCuisine && (
                         <>
-                            <ExpandableArea 
+                            <ExpandableArea
                                 key="mainDishes"
                                 title="Main Dishes"
                             >
-                            {cateringOptions.cuisines
-                                .find((c) => c.name === formData.selectedCuisine)
-                                ?.main_dishes.map((dish) => (
-                                    <Checkbox
-                                        key={dish}
-                                        name={dish}
-                                        id={dish}
-                                        checked={formData.cateringSelections.main_dishes.includes(dish)}
-                                        onChange={() => toggleCateringSelection('main_dishes', dish)}
-                                        label={dish}
-                                    />
-                                ))}
+                                {cateringOptions.cuisines
+                                    .find((c) => c.name === formData.selectedCuisine)
+                                    ?.main_dishes.map((dish) => (
+                                        <Checkbox
+                                            key={dish}
+                                            name={dish}
+                                            id={dish}
+                                            checked={formData.cateringSelections.main_dishes.includes(dish)}
+                                            onChange={() => toggleCateringSelection('main_dishes', dish)}
+                                            label={dish}
+                                        />
+                                    ))}
                             </ExpandableArea>
                             <ExpandableArea key="appetizers" title="Appetizers">
                                 {cateringOptions.cuisines
@@ -432,14 +590,14 @@ const MultiStepForm: React.FC = () => {
                                             label={appetizer}
                                         />
                                     ))}
-                               
+
                             </ExpandableArea>
-        
+
                             <ExpandableArea key="drinks" title="Drinks">
                                 {cateringOptions.cuisines
                                     .find((c) => c.name === formData.selectedCuisine)
                                     ?.drinks.map((drink) => (
-                                        <Checkbox 
+                                        <Checkbox
                                             key={drink}
                                             name={drink}
                                             id={drink}
@@ -454,7 +612,7 @@ const MultiStepForm: React.FC = () => {
                                 {cateringOptions.cuisines
                                     .find((c) => c.name === formData.selectedCuisine)
                                     ?.desserts.map((dessert) => (
-                                        <Checkbox 
+                                        <Checkbox
                                             key={dessert}
                                             name={dessert}
                                             id={dessert}
@@ -469,7 +627,6 @@ const MultiStepForm: React.FC = () => {
                 </StepContainer>
             );
         }
-        
 
         if (step === 4) {
             const musicTypes = [
@@ -491,7 +648,7 @@ const MultiStepForm: React.FC = () => {
                     />
 
                     <ExpandableArea key="availableMusicType" title="Available Options">
-                        {formData.musicOptions.length > 0 && 
+                        {formData.musicOptions.length > 0 &&
                             formData.musicOptions.map((option) => (
                                 <Checkbox
                                     key={option}
@@ -524,7 +681,7 @@ const MultiStepForm: React.FC = () => {
                                     onChange={() => toggleCateringSelection('selectedEntertainment', activity)}
                                     label={activity}
                                 />
-                            ))}                        
+                            ))}
                         </ExpandableArea>
                     ))}
 
@@ -553,7 +710,7 @@ const MultiStepForm: React.FC = () => {
                     <Select
                         name="transportationRequired"
                         value={formData.transportationRequired as string}
-                        options={[{name: "Yes", value: 'yes'}, { name: "No", value: "no" }]}
+                        options={[{ name: "Yes", value: 'yes' }, { name: "No", value: "no" }]}
                         label="Are there any guests requiring transportation?"
                         defaultValue="Choose an option"
                         optionLabelKey="name"
@@ -568,7 +725,7 @@ const MultiStepForm: React.FC = () => {
             return (
                 <StepContainer>
                     <h3>Transportation Details</h3>
-                    {transportationTypes.map((type) => ( 
+                    {transportationTypes.map((type) => (
                         <NumberField
                             key={type}
                             name={type}
@@ -589,7 +746,7 @@ const MultiStepForm: React.FC = () => {
                     <Select
                         name="accommodationRequired"
                         value={formData.accommodationRequired as string}
-                        options={[{name: "Yes", value: 'yes'}, { name: "No", value: "no" }]}
+                        options={[{ name: "Yes", value: 'yes' }, { name: "No", value: "no" }]}
                         label="Are there any guests requiring accommodation?"
                         defaultValue="Choose an option"
                         optionLabelKey="name"
@@ -608,7 +765,7 @@ const MultiStepForm: React.FC = () => {
         if (step === 9) {
             return (
                 <StepContainer>
-                    <NumberField 
+                    <NumberField
                         name="accommodationAttendees"
                         label="Number of Attendees Requiring Accommodation"
                         value={formData.accommodationAttendees as number || undefined}
@@ -617,11 +774,11 @@ const MultiStepForm: React.FC = () => {
 
                     <h3>Accommodation Features</h3>
                     {Object.entries(accommodationFeatures.categories).map(([category, features]) => (
-                        <ExpandableArea 
+                        <ExpandableArea
                             title={category}
                             children={
                                 features.map((feature: string) => (
-                                     <Checkbox
+                                    <Checkbox
                                         key={feature}
                                         name={feature}
                                         id={feature}
@@ -646,16 +803,36 @@ const MultiStepForm: React.FC = () => {
             );
         }
 
-
         return null;
     };
 
+    useEffect(() => {
+        setCountryList(Country.getAllCountries());
+        validateStep(step);
+        console.log('FormData Updated:', formData);
+    }, [formData]);
+
     return (
         <FormContainer>
+            <StepIndicator>
+                {steps.map((s, index) => (
+                    <StepItem
+                        key={index}
+                        status={
+                            step === index + 1 ? 'current' :
+                                validationErrors.includes(index + 1) ? 'error' :
+                                    step > index + 1 ? 'completed' : 'pending'
+                        }
+                        onClick={() => index + 1 < step ? setStep(index + 1) : null}
+                    >
+                        {index + 1}. {s.title}
+                    </StepItem>
+                ))}
+            </StepIndicator>
             {renderStep()}
             <ButtonContainer>
-            {step > 1 && <button onClick={handlePrev}>Back</button>}
-            {step < 10 && <button onClick={handleNext}>Next</button>}
+                {step > 1 && <button onClick={handlePrev}>Back</button>}
+                {step < 10 && <button onClick={handleNext}>Next</button>}
             </ButtonContainer>
         </FormContainer>
     );

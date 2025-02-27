@@ -4,7 +4,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 const HeaderContainer = styled.header`
-    background-color: white;
+    background-color: rgb(33, 33, 33);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     padding: 16px;
     display: flex;
@@ -25,8 +25,8 @@ const Header: React.FC = () => {
     return (
         <HeaderContainer>
             <Title>Dashboard</Title>
-            <UserButton afterSignOutUrl='/'/>
-            <SignInButton />
+            {/* <UserButton afterSignOutUrl='/'/>
+            <SignInButton /> */}
         </HeaderContainer>
     );
 };

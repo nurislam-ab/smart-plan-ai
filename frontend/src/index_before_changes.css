@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: rgb(33, 33, 33);
+
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  /* min-width: 320px;
+  min-height: 100vh; */
+  /* color: #1E1E1E; */
+  color: rgb(236, 236, 236);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+/* General Input and Select Styles */
+input, select {
+  width: 100%;
+  background-color: #fff; /* Lighter color */
+  color: #6A0DAD; /* Main color for text */
+  border: 1px solid #C77DFF; /* Second color for border */
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 16px;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+input:focus, select:focus {
+  border-color: #6A0DAD; /* Main color for focus */
+  outline: none;
+  box-shadow: 0 0 4px rgba(106, 13, 173, 0.5); /* Subtle glow using main color */
+}
+
+input:hover, select:hover {
+  border-color: #65558F; /* Darker color on hover */
+}
+
+input::placeholder {
+  color: #C77DFF; /* Second color for placeholder text */
+  font-style: italic;
+}
+
+option {
+  background-color: #fff; /* Lighter background for options */
+  color: #6A0DAD; /* Main text color */
+  padding: 8px;
+  font-size: 16px;
+}
+
+/* Optional: Adjust Button Styles for Consistency */
+button {
+  background-color: #6A0DAD; /* Main color */
+  color: white; /* Text color */
+  border: none;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+button:hover {
+  background-color: #65558F; /* Darker shade on hover */
+}
+
+button:disabled {
+  background-color: #C77DFF; /* Second color for disabled buttons */
+  cursor: not-allowed;
+}
+
+input[type="datetime-local"] {
+  width: 100%; /* Make it responsive */
+  background-color: #EADDFF; /* Lighter color */
+  color: #6A0DAD; /* Main color */
+  border: 1px solid #C77DFF; /* Second color */
+  border-radius: 8px; /* More rounded corners for a modern look */
+  padding: 10px 14px; /* Add more padding for better usability */
+  font-size: 16px; /* Standard readable font size */
+  font-family: 'Arial', sans-serif; /* Modern font */
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out; /* Smooth transitions */
+  appearance: none; /* Remove default styling */
+}
+
+input[type="datetime-local"]:focus {
+  border-color: #6A0DAD; /* Main color on focus */
+  outline: none; /* Remove default focus outline */
+  box-shadow: 0 0 8px rgba(106, 13, 173, 0.5); /* Subtle glow */
+}
+
+input[type="datetime-local"]:hover {
+  border-color: #65558F; /* Darker shade on hover */
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: invert(22%) sepia(56%) saturate(563%) hue-rotate(232deg) brightness(90%) contrast(88%);
+}
